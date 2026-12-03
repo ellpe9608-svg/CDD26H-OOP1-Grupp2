@@ -1,0 +1,13 @@
+customer_id	name,city,plan,hours_watched_month,days_since_last_stream
+S001,Anna Lind,Stockholm,bas,25,1
+S002,Daria Arjupin,Sundbyberg,standard,15,5
+S003,Linnea Petterson,Stockholm,premium,5,10
+S004,Jennifer Perey,Stockholm,bas,45,0
+S005,Elin Berg,Göteborg,standard,46.6,1
+S006,Jamal Hassan,Borås,premium,2.5,21
+S007,Tove Nyström,Göteborg,bas,0,75
+S008,Sam Carver,Luleå,standard,10.5,7
+S009,Peter Johanssom,Malmö,premium,90,0
+S010,Erik Malm,Uppsala,bas,4,50
+S011,Jonas,Lund,standard,0,0
+S012,Katarina,Carrillo,Stockholm,premium,5,15
