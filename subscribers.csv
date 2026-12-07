@@ -1,4 +1,4 @@
-customer_id	name,city,plan,hours_watched_month,days_since_last_stream
+customer_id,name,city,plan,hours_watched_month,days_since_last_stream
 S001,Anna Lind,Stockholm,bas,25,1
 S002,Daria Arjupin,Sundbyberg,standard,15,5
 S003,Linnea Petterson,Stockholm,premium,5,10
