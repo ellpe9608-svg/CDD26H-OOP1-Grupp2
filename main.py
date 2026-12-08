@@ -11,3 +11,4 @@ print(s3)
 s4 = Subscriber("S004", "    ", "Borås", "bas", 5, 1)
 
 print(s4)
+print(s1.name)

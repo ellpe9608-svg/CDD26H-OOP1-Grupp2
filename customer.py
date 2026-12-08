@@ -25,8 +25,18 @@ class Subscriber:
         return self._customer_id
 
     @customer_id.setter
-    def name(self, value):
+    def customer_id(self, value):
         if value.strip() == "":
-            raise ValueError("Fältet får inte vara tomt")
+            raise ValueError("Kundnumret får inte vara tomt")
         self._customer_id = value
-    
+
+    @property
+    def plan(self):
+        return self._plan
+
+    @plan.setter
+    def plan(self,value):
+        value = value.strip().lower() 
+        if value not in ("bas", "standard", "premium"):
+            raise ValueError(f"plan: okänt abonnemang '{value}'")
+        self._plan = value
