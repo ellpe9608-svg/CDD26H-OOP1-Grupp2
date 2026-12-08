@@ -1,4 +1,4 @@
-class Subscriber:
+class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     def __init__(self, customer_id, name, city, plan, hours_watched_month, days_since_last_stream):
         self.customer_id = customer_id
         self.name = name
@@ -7,14 +7,17 @@ class Subscriber:
         self.hours_watched_month = hours_watched_month
         self.days_since_last_stream = days_since_last_stream
 
-    def __str__(self):
+    def __str__(self):   #Här bestämmer vi hur ett objekt i clasen Subscriber kommer att se ut när det skrivs ut som text.
         return f"{self.customer_id}: {self.name} ({self.plan})"
 
-    @property
-    def name(self):
+    # Alla properties och setters ska ligga inuti klassen, 
+    # eftersom de definierar hur klassens attribut ska hämtas, ändras och valideras. 
+    # På så sätt bestämmer vi också vilka värden som är godtagbara.
+    @property            
+    def name(self):                 
         return self._name
 
-    @name.setter
+    @name.setter          #definierar hur ett attribut får ändras och vilka värden som accepteras
     def name(self, value):
         if value.strip() == "":
             raise ValueError("Namnet får inte vara tomt")
@@ -34,9 +37,23 @@ class Subscriber:
     def plan(self):
         return self._plan
 
-    @plan.setter
+    @plan.setter             #Giltiga värden är `bas`, `standard` och `premium`. Allt annat är ogiltigt.
     def plan(self,value):
         value = value.strip().lower() 
         if value not in ("bas", "standard", "premium"):
-            raise ValueError(f"plan: okänt abonnemang '{value}'")
+            raise ValueError(f"Plan: ett ogiltigt abonnemang '{value}'")
         self._plan = value
+
+    @property
+    def hours_watched_month(self):
+        return self._hours_watched_month
+        
+    @hours_watched_month.setter
+    def hours_watched_month(self, value):
+        try:
+            value = float(value)
+        except ValueError:
+            raise ValueError(f"Antal timmar per månad: {value} är inte ett tal")
+        if value < 0:
+            raise ValueError(f"Antal timmar per månad: {value} får inte vara ett negativt tal")
+        self.hours_watched_month = value
