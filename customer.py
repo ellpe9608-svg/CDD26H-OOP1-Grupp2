@@ -56,4 +56,18 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
             raise ValueError(f"Antal timmar per månad: {value} är inte ett tal")
         if value < 0:
             raise ValueError(f"Antal timmar per månad: {value} får inte vara ett negativt tal")
-        self.hours_watched_month = value
+        self._hours_watched_month = value
+
+    @property
+    def days_since_last_stream(self):
+        return self._days_since_last_stream
+
+    @days_since_last_stream.setter
+    def days_since_last_stream(self, value):
+        try:
+            value = int(value)
+        except ValueError:
+            raise ValueError(f"Antal dagar sedan senaste streaming: {value} är inte ett tal")
+        if value < 0:
+            raise ValueError(f"Antal dagar sedan senaste streaming: {value} får inte vara ett negativt tal")
+        self._days_since_last_stream = value
