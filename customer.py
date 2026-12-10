@@ -71,3 +71,10 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
         if value < 0:
             raise ValueError(f"Antal dagar sedan senaste streaming: {value} får inte vara ett negativt tal")
         self._days_since_last_stream = value
+
+# Steg 4: Ert eget undantag (lektion 10)
+
+class InvalidSubscriberDataError(Exception):
+    def __init__(self, name):
+        self.name = name
+        super().__init__(f"Namnet får inte vara tomt.")
