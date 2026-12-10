@@ -1,3 +1,11 @@
+""" Steg 4: Eget undantag (lektion 10) 
+Koden läses uppifrån och ner. Om undantaget står först ser man direkt vilka fel som kan uppstå.
+Det är vanlig Python-stil (PEP 8) att lägga importer och hjälpklasser, som undantag, 
+högst upp och huvudklassen efter dem.
+"""
+class InvalidSubscriberDataError(Exception):
+    pass
+
 class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     def __init__(self, customer_id, name, city, plan, hours_watched_month, days_since_last_stream):
         self.customer_id = customer_id
@@ -10,9 +18,10 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     def __str__(self):   #Här bestämmer vi hur ett objekt i clasen Subscriber kommer att se ut när det skrivs ut som text.
         return f"{self.customer_id}: {self.name} ({self.plan})"
 
-    # Alla properties och setters ska ligga inuti klassen, 
-    # eftersom de definierar hur klassens attribut ska hämtas, ändras och valideras. 
-    # På så sätt bestämmer vi också vilka värden som är godtagbara.
+    """Alla properties och setters ska ligga inuti klassen, 
+    eftersom de definierar hur klassens attribut ska hämtas, ändras och valideras. 
+    På så sätt bestämmer vi också vilka värden som är godtagbara."""
+
     @property            
     def name(self):                 
         return self._name
@@ -20,7 +29,7 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     @name.setter          #definierar hur ett attribut får ändras och vilka värden som accepteras
     def name(self, value):
         if value.strip() == "":
-            raise ValueError("Namnet får inte vara tomt")
+            raise InvalidSubscriberDataError("Namnet får inte vara tomt")
         self._name = value
 
     @property
@@ -30,7 +39,7 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     @customer_id.setter
     def customer_id(self, value):
         if value.strip() == "":
-            raise ValueError("Kundnumret får inte vara tomt")
+            raise InvalidSubscriberDataError("Kundnumret får inte vara tomt")
         self._customer_id = value
 
     @property
@@ -41,7 +50,7 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
     def plan(self,value):
         value = value.strip().lower() 
         if value not in ("bas", "standard", "premium"):
-            raise ValueError(f"Plan: ett ogiltigt abonnemang '{value}'")
+            raise InvalidSubscriberDataError(f"Plan: ett ogiltigt abonnemang '{value}'")
         self._plan = value
 
     @property
@@ -53,9 +62,9 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
         try:
             value = float(value)
         except ValueError:
-            raise ValueError(f"Antal timmar per månad: {value} är inte ett tal")
+            raise InvalidSubscriberDataError(f"Antal timmar per månad: {value} är inte ett tal")
         if value < 0:
-            raise ValueError(f"Antal timmar per månad: {value} får inte vara ett negativt tal")
+            raise InvalidSubscriberDataError(f"Antal timmar per månad: {value} får inte vara ett negativt tal")
         self._hours_watched_month = value
 
     @property
@@ -67,14 +76,7 @@ class Subscriber:     #klassen `Subscriber` med de sex fälten i tabellen
         try:
             value = int(value)
         except ValueError:
-            raise ValueError(f"Antal dagar sedan senaste streaming: {value} är inte ett tal")
+            raise InvalidSubscriberDataError(f"Antal dagar sedan senaste streaming: {value} är inte ett tal")
         if value < 0:
-            raise ValueError(f"Antal dagar sedan senaste streaming: {value} får inte vara ett negativt tal")
+            raise InvalidSubscriberDataError(f"Antal dagar sedan senaste streaming: {value} får inte vara ett negativt tal")
         self._days_since_last_stream = value
-
-# Steg 4: Ert eget undantag (lektion 10)
-
-class InvalidSubscriberDataError(Exception):
-    def __init__(self, name):
-        self.name = name
-        super().__init__(f"Namnet får inte vara tomt.")
