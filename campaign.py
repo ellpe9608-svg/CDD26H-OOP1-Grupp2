@@ -1,0 +1,70 @@
+import csv
+from customer import Subscriber, InvalidSubscriberDataError
+from segments import DormantSubscriber, UpgradeCandidate, HeavyViewer, OtherSubscriber
+
+
+
+class Campaign:
+    REQUIRED_COLUMNS = ["customer_id", "name", "city", "plan",
+                        "hours_watched_month", "days_since_last_stream"]
+
+    def __init__(self):
+        # Komposition: Campaign äger segmenten och prenumeranterna
+        self.segments = [DormantSubscriber(), UpgradeCandidate(), HeavyViewer(), OtherSubscriber()]
+        self.subscribers = []
+        self.assignments = {}
+
+
+    def add_subscriber(self, subscriber):
+        self.subscribers.append(subscriber)
+
+    def find_segment(self, subscriber):
+        for segment in self.segments:
+            if segment.matches(subscriber):
+                return segment
+        return None
+
+    def assign_all(self):
+        for subscriber in self.subscribers:
+            segment = self.find_segment(subscriber)
+            if segment:
+                self.assignments[subscriber] = segment
+
+    def customers_in(self, segment_name):
+        return [subscriber for subscriber, segment in self.assignments.items() if segment.name == segment_name]
+
+    def count_per_segment(self):
+        counts = {segment.name: 0 for segment in self.segments}
+        for subscriber, segment in self.assignments.items():
+            counts[segment.name] += 1
+        return counts
+
+    def load_from_csv(self, path):
+        try:
+            with open(path, "r", encoding="utf-8", newline="") as file:
+                reader = csv.DictReader(file)
+
+                # Kontrollera rubriken: saknas en kolumn avbryts hela inläsningen
+                headers = reader.fieldnames or []
+                missing = [col for col in self.REQUIRED_COLUMNS if col not in headers]
+                if missing:
+                    print(f"Inläsningen avbryts. Kolumner saknas: {missing}")
+                    return
+
+                # Läs rad för rad: en trasig rad hoppas över, resten läses
+                for row_number, row in enumerate(reader, start=2):
+                    try:
+                        subscriber = Subscriber(
+                            row["customer_id"],
+                            row["name"],
+                            row["city"],
+                            row["plan"],
+                            row["hours_watched_month"],
+                            row["days_since_last_stream"],
+                        )
+                        self.add_subscriber(subscriber)
+                    except InvalidSubscriberDataError as e:
+                        print(f"Rad {row_number} hoppas över: {e}")
+                        
+        except FileNotFoundError:
+            print(f"Filen {path} hittades inte.")
