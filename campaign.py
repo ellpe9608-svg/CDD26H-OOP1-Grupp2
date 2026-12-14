@@ -68,3 +68,32 @@ class Campaign:
                         
         except FileNotFoundError:
             print(f"Filen {path} hittades inte.")
+
+
+#Katarina/Person4 del av campaign.py
+    def write_campaign_list(self, segment_name, path):
+        """Skriver en CSV-fil med prenumeranter i valt segment."""
+        # Kontrollera att segmentnamnet finns bland våra segment
+        valid_names = [segment.name for segment in self.segments]
+        if segment_name not in valid_names:
+            print(f"Okänt segment: '{segment_name}'. Giltiga val är: {', '.join(valid_names)}")
+            return
+
+        customers = self.customers_in(segment_name)
+        try:
+            with open(path, "w", encoding="utf-8", newline="") as file:
+                writer = csv.writer(file)
+
+                # Skriv rubrikraden och därefter en rad per prenumerant i segmentet
+                writer.writerow(["customer_id", "name", "plan", "hours_watched_month"])
+                for customer in customers:
+                    writer.writerow([
+                        customer.customer_id,
+                        customer.name,
+                        customer.plan,
+                        customer.hours_watched_month,
+                    ])
+        except OSError as e:
+            print(f"Kunde inte skriva till filen {path}: {e}")
+        else:
+            print(f"Kampanjlista sparad till {path} ({len(customers)} prenumeranter).")           
