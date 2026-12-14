@@ -6,6 +6,9 @@ class Segment:
     def matches(self, customer):
         raise NotImplementedError("Subclasses must implement matches().")
 
+    def __str__(self):
+        return f"{self.name}: {self.description}"
+
 
 class DormantSubscriber(Segment):
     def __init__(self):
@@ -49,3 +52,6 @@ class OtherSubscriber(Segment):
 
     def matches(self, customer):
         return True
+
+#from segments import DormantSubscriber
+# print(DormantSubscriber())
