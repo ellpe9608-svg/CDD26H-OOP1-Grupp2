@@ -1,23 +1,15 @@
-# from customer import Subscriber, InvalidSubscriberDataError
+from campaign import Campaign
 
-# s1 = Subscriber("S001", "Elin Berg", "Göteborg", "bas", 46.5, 1)
-# s2 = Subscriber("S002", "Jamal Hassan", "Borås", "premium", 2.0, 21)
-# s3 = Subscriber("S003", "Tove Nyström", "Göteborg", "standard", 0, 75)
+campaign = Campaign()
+campaign.load_from_csv("subscribers.csv")
+campaign.assign_all()
 
-# print(s1)
-# print(s2)
-# print(s3)
+print("\nAntal inlästa:", len(campaign.subscribers))
 
-# s4 = Subscriber("S004", "    ", "Borås", "bas", 5, 1)
+print("\nAntal per segment:")
+for name, count in campaign.count_per_segment().items():
+    print(f"  {name}: {count}")
 
-# print(s4)
-# print(s1.name)
-
-# s5 = Subscriber("S007", "Test", "Lund", " Premium ", "31", "3")
-# print(s7.plan)
-
-
-# try:
-#     Subscriber("S006", "Test", "Lund", "gratis", 10, 5)
-# except InvalidSubscriberDataError as e:
-#     print("Fångat:", e)
+print("\nVilande prenumeranter:")
+for s in campaign.customers_in("Vilande prenumerant"):
+    print("  ", s)
