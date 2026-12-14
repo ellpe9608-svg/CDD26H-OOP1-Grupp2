@@ -1,14 +1,5 @@
 from campaign import Campaign
 
-campaign = Campaign()
-campaign.load_from_csv("subscribers.csv")
-campaign.assign_all()
-
-print("\nAntal inlästa:", len(campaign.subscribers))
-
-print("\nAntal per segment:")
-for name, count in campaign.count_per_segment().items():
-    print(f"  {name}: {count}")
 
 def print_menu():
     """Skriver ut huvudmenyn."""
