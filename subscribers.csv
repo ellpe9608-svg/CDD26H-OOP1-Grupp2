@@ -4,16 +4,16 @@ S002,Daria Arjupin,Sundbyberg,standard,15,5
 S003,Linnea Petterson,Stockholm,premium,5,10
 S004,Jennifer Perey,Stockholm,bas,45,0
 S005,Katarina Carrillo,Stockholm,premium,5,15
-S006,Jamal Hassan,Borås,premium,2.5,21
+S006,Kalle Ek,Norrköping,bas,-5,2S006,Jamal Hassan,Borås,premium,2.5,21
 S007,Tove Nyström,Göteborg,bas,0,75
 S008,Peter Johansson,Malmö,premium,90,0
 S009,Elin Berg,Göteborg,bas,46.5,1
-S010,Nils Berg,Umeå,bas,25,30
+S010,,Örebro,bas,10,5
 S011,Astrid Karlsson,Lund,bas,20,5
 S012,Maja Holm,Västerås,standard,20,5
 S013,Filip Andersson,Karlstad,premium,30,2
 S014,Moa Dalin,Gävle, Premium ,31,3
 S015,Oscar Holm,Sundsvall,gratis,10,5
-S016,,Örebro,bas,10,5
-S017,Kalle Ek,Norrköping,bas,-5,2
+S014,Nils Berg,Umeå,bas,25,30
+S017,Jamal Hassan,Borås,premium,2.5,21
 S018,Sara Blom,Helsingborg,standard,tio,4
