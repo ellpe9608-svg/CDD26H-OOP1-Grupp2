@@ -16,6 +16,9 @@ class Campaign:
 
 
     def add_subscriber(self, subscriber):
+        for existing in self.subscribers:
+            if existing.customer_id == subscriber.customer_id:
+                raise InvalidSubscriberDataError(f"Kundnumret {subscriber.customer_id} finns redan")
         self.subscribers.append(subscriber)
 
     def find_segment(self, subscriber):
@@ -51,6 +54,9 @@ class Campaign:
                     print(f"Inläsningen avbryts. Kolumner saknas: {missing}")
                     return
 
+                # Kommer ihåg på vilken rad varje kundnummer först lästes in
+                first_seen = {}
+
                 # Läs rad för rad: en trasig rad hoppas över, resten läses
                 for row_number, row in enumerate(reader, start=2):
                     try:
@@ -62,10 +68,19 @@ class Campaign:
                             row["hours_watched_month"],
                             row["days_since_last_stream"],
                         )
+
+                        # Finns kundnumret redan? Då är raden en dubblett
+                        customer_id = subscriber.customer_id
+                        if customer_id in first_seen:
+                            raise InvalidSubscriberDataError(
+                                f"Kundnumret {customer_id} finns redan, kontrollera rad {first_seen[customer_id]}"
+                            )
+
                         self.add_subscriber(subscriber)
+                        first_seen[customer_id] = row_number
                     except InvalidSubscriberDataError as e:
                         print(f"Rad {row_number} hoppas över: {e}")
-                        
+
         except FileNotFoundError:
             print(f"Filen {path} hittades inte.")
 
